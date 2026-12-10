@@ -141,6 +141,29 @@
   --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-fade-slide-up-delay {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.2, 0, 0, 1) 0.1s both;
+}
+
 /* Preserve Tailwind v3 DEFAULT 8px border-radius on `rounded` */
 @layer utilities {
   .rounded {
