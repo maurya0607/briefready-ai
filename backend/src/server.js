@@ -4,6 +4,9 @@ require("dotenv").config();
 
 const analysisRoutes = require("./routes/analysisRoutes");
 const errorHandler = require("./middleware/errorHandler");
+const connectDB = require("./config/db");
+
+connectDB();
 
 const app = express();
 
