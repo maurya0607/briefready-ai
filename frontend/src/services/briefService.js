@@ -105,6 +105,19 @@ export async function analyzeRequirementsDemo({
         checklist: res.data.brief?.checklist || [],
         clientQuestions: res.data.brief?.clientQuestions || [],
       };
+
+      // Persist analyzed brief to MongoDB in background
+      apiRequest('/briefs', {
+        method: 'POST',
+        body: JSON.stringify({
+          projectName: projectName?.trim() || 'Untitled Project',
+          clientName: clientName?.trim() || 'Client',
+          projectRequest: requirementsText,
+          analysis: res.data.analysis,
+          brief: res.data.brief,
+        }),
+        timeoutMs: 8000,
+      }).catch(() => {});
     }
   } catch {
     // Fallback to local demo analysis when backend is offline
