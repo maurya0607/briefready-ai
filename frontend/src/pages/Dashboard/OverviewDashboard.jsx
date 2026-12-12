@@ -7,6 +7,13 @@ import MetricCard from '../../components/MetricCard';
 import ProjectTable from '../../components/ProjectTable';
 import DemoBanner from '../../components/DemoBanner';
 
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
 export default function OverviewDashboard() {
   const { user } = useAuth();
   const { projects, activity, metrics } = useWorkspace();
@@ -17,7 +24,7 @@ export default function OverviewDashboard() {
     <div className="max-w-[1120px] mx-auto flex flex-col gap-section">
       {/* Page Header */}
       <Header
-        title={`Good morning, ${firstName}`}
+        title={`${getGreeting()}, ${firstName}`}
         subtitle="Turn unclear requests into clear project briefs."
         actions={
           <Button to="/new-analysis" variant="primary">

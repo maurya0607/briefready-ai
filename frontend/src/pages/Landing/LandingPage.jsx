@@ -144,7 +144,7 @@ export default function LandingPage() {
         />
 
         {/* Large White Rounded Main Container */}
-        <div className="relative max-w-[1220px] mx-auto bg-white rounded-[24px] sm:rounded-[28px] border border-[#D4E6E1] shadow-[0_24px_64px_-16px_rgba(0,92,85,0.12)] overflow-hidden">
+        <div className="relative max-w-[1220px] mx-auto bg-white rounded-[24px] sm:rounded-[28px] border border-[#D4E6E1] shadow-[0_24px_64px_-16px_rgba(0,92,85,0.12)] overflow-x-clip">
           <LandingNavbar />
 
           {/* Two-Column Hero Section */}

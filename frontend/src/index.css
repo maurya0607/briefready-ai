@@ -203,3 +203,96 @@ html {
     max-width: 100% !important;
   }
 }
+
+/* Hide scrollbars globally while keeping scroll functionality */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Professional Dark Mode */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #091315;
+  color: #e8f3f1;
+}
+
+html.dark header {
+  background-color: rgba(13, 27, 30, 0.85) !important;
+  border-color: rgba(34, 65, 69, 0.75) !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-light-surface-container-lowest {
+  background-color: #13262a !important;
+  color: #e8f3f1;
+}
+
+html.dark .bg-light-background,
+html.dark .bg-\[\#F7FAF9\],
+html.dark .bg-\[\#F4F8F7\] {
+  background-color: #091315 !important;
+}
+
+html.dark .text-\[\#17252B\],
+html.dark .text-light-on-surface,
+html.dark .text-light-on-background {
+  color: #e8f3f1 !important;
+}
+
+html.dark .text-\[\#4B5A60\],
+html.dark .text-\[\#53636A\],
+html.dark .text-light-on-surface-variant {
+  color: #9bb5b8 !important;
+}
+
+html.dark .border-\[\#E2ECE9\],
+html.dark .border-\[\#D4E6E1\],
+html.dark .border-\[\#D4E0DC\],
+html.dark .border-\[\#E6ECEF\],
+html.dark .border-\[\#E2E8E6\],
+html.dark .border-light-outline-variant {
+  border-color: #1f383c !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #0c181a !important;
+  color: #e8f3f1 !important;
+  border-color: #244247 !important;
+}
+
+/* Landing page & soft-tinted sections in Dark Mode */
+html.dark .bg-\[\#F8FBFA\],
+html.dark .bg-\[\#F0F7F5\],
+html.dark .bg-\[\#E8F3F0\],
+html.dark .bg-\[\#E9F3F1\] {
+  background-color: #13272b !important;
+}
+
+html.dark .bg-gradient-to-br,
+html.dark .bg-gradient-to-b {
+  background-image: linear-gradient(135deg, #091315 0%, #0f2226 100%) !important;
+}
+
+html.dark .text-\[\#005C55\] {
+  color: #34d399 !important;
+}
+
+html.dark .min-h-screen,
+html.dark main,
+html.dark section {
+  background-color: #091315 !important;
+}

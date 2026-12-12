@@ -1,16 +1,11 @@
-import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
-import Sidebar from '../components/Sidebar';
-import { MobileHeader } from '../components/Header';
+import AppNavbar from '../components/AppNavbar';
 
 export default function AppLayout() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-light-background text-light-on-background">
-      <MobileHeader onOpenMenu={() => setMobileMenuOpen(true)} />
-      <Sidebar isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-      <main className="flex-1 min-w-0 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+    <div className="min-h-screen flex flex-col bg-light-background text-light-on-background">
+      <AppNavbar />
+      <main className="flex-1 w-full p-gutter-md sm:p-gutter-lg lg:p-gutter-xl pt-24 sm:pt-24 lg:pt-24">
         <Outlet />
       </main>
     </div>

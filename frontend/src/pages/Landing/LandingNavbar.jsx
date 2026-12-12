@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTheme } from '../../context/ThemeContext';
 
 const NAV_LINKS = [
   { id: 'features', label: 'Features' },
@@ -10,6 +11,7 @@ const NAV_LINKS = [
 
 export default function LandingNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const handleScrollTo = (id) => {
     setMobileOpen(false);
@@ -20,11 +22,12 @@ export default function LandingNavbar() {
   };
 
   return (
-    <header className="relative z-30 border-b border-[#E2ECE9]">
-      <div className="flex items-center justify-between px-5 sm:px-8 lg:px-10 py-4">
+    <header className="fixed top-0 left-3 right-3 z-50 rounded-b-2xl bg-white/75 backdrop-blur-md border border-t-0 border-[#D4E6E1]/80 shadow-[0_8px_32px_rgba(0,92,85,0.08)]">
+      <div className="flex items-center justify-between px-5 sm:px-8 lg:px-10 py-3.5">
         {/* Left: Brand Logo */}
         <Link
           to="/"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55] rounded-lg"
         >
           <div className="w-9 h-9 rounded-lg bg-[#005C55] text-white flex items-center justify-center shadow-xs">
@@ -53,6 +56,17 @@ export default function LandingNavbar() {
 
         {/* Right: Auth & Primary CTA */}
         <div className="hidden md:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#E2ECE9] text-[#4B5A60] hover:text-[#17252B] hover:bg-[#F4F8F7] transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[19px]" aria-hidden="true">
+              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
           <Link
             to="/login"
             className="px-4 py-2 rounded-lg font-body text-[14px] font-medium text-[#17252B] hover:text-[#005C55] hover:bg-[#E8F3F0]/60 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55]"

@@ -81,6 +81,20 @@ export default function LoginPage() {
     );
   };
 
+  const handleGuestLogin = async () => {
+    if (isSubmitting) return;
+    setError('');
+    setIsSubmitting(true);
+    try {
+      await signIn({ email: 'guest@briefready.ai', password: 'guest', rememberMe: false });
+      navigate('/dashboard', { replace: true });
+    } catch (err) {
+      setError(err.message || 'Unable to continue as guest.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   const handleToggleMode = () => {
     setError('');
     setInfoNotice('');
@@ -93,6 +107,17 @@ export default function LoginPage() {
       <div className="w-full max-w-[1040px] bg-white rounded-[24px] shadow-[0_24px_64px_-16px_rgba(0,65,60,0.22)] border border-white/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
         {/* Left Form Column */}
         <div className="lg:col-span-5 bg-white p-6 sm:p-10 lg:py-10 lg:px-10 flex flex-col justify-center">
+          <button
+            type="button"
+            onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/'))}
+            className="inline-flex items-center gap-1.5 w-fit mb-4 text-[13px] font-medium text-[#53636A] hover:text-[#005C55] transition-colors cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              arrow_back
+            </span>
+            <span>Back</span>
+          </button>
+
           {/* Brand Logo */}
           <Link
             to="/"
@@ -278,6 +303,18 @@ export default function LoginPage() {
                   </span>
                 </>
               )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleGuestLogin}
+              disabled={isSubmitting}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#D4E0DC] bg-[#F7FAF9] hover:bg-[#E9F3F1] text-[#17252B] font-body text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[18px] text-[#005C55]" aria-hidden="true">
+                person_outline
+              </span>
+              <span>Continue as Guest</span>
             </button>
           </form>
 
