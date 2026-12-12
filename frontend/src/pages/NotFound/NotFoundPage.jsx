@@ -19,11 +19,11 @@ export default function NotFoundPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
-          <Button to="/dashboard" variant="primary">
-            Go to Dashboard
+          <Button to="/" variant="primary">
+            Go to Home
           </Button>
-          <Button to="/login" variant="secondary">
-            Go to Login
+          <Button to="/dashboard" variant="secondary">
+            Go to Dashboard
           </Button>
         </div>
       </div>

@@ -3,6 +3,7 @@ import {
   INITIAL_RECENT_ACTIVITY,
   buildDemoAnalysis,
 } from './demoData';
+import { apiRequest } from './apiClient';
 
 const PROJECTS_KEY = 'briefready_demo_projects_v1';
 const ACTIVITY_KEY = 'briefready_demo_activity_v1';
@@ -85,14 +86,40 @@ export async function analyzeRequirementsDemo({
   requirementsText,
   uploadedFileName,
 }) {
-  await new Promise((resolve) => setTimeout(resolve, 650));
+  let analysis;
+  let briefSections;
 
-  const { analysis, briefSections } = buildDemoAnalysis({
-    projectName,
-    clientName,
-    requirementsText,
-    uploadedFileName,
-  });
+  try {
+    const res = await apiRequest('/analyze', {
+      method: 'POST',
+      body: JSON.stringify({ projectRequest: requirementsText }),
+      timeoutMs: 15000,
+    });
+
+    if (res?.success && res?.data) {
+      analysis = res.data.analysis;
+      briefSections = {
+        overview: res.data.brief?.title || 'Project Brief',
+        confirmedRequirements: res.data.brief?.confirmedRequirements || [],
+        unresolvedItems: res.data.brief?.unresolvedItems || [],
+        checklist: res.data.brief?.checklist || [],
+        clientQuestions: res.data.brief?.clientQuestions || [],
+      };
+    }
+  } catch {
+    // Fallback to local demo analysis when backend is offline
+  }
+
+  if (!analysis || !briefSections) {
+    const fallback = buildDemoAnalysis({
+      projectName,
+      clientName,
+      requirementsText,
+      uploadedFileName,
+    });
+    analysis = fallback.analysis;
+    briefSections = fallback.briefSections;
+  }
 
   const baseId = slugify(projectName);
   const uniqueId = `${baseId}-${Date.now().toString().slice(-4)}`;
